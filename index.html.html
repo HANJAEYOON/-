@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공기흡입형 감지기 및 소방설비 일일 점검표</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --border-color: #cbd5e1;
+            --bg-gray: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Pretendard', 'Malgun Gothic', '맑은 고딕', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 헤더 영역 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        /* 컨트롤 버튼 (인쇄 시 숨김) */
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background-color: var(--bg-gray);
+            padding: 12px;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: #64748b;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        /* 기본 정보 테이블 */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .info-table th, .info-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        .info-table th {
+            background-color: var(--bg-gray);
+            width: 15%;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .info-table input[type="text"],
+        .info-table input[type="date"] {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* 점검 항목 테이블 */
+        .checklist-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .checklist-table th, .checklist-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .checklist-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .checklist-table td.left {
+            text-align: left;
+        }
+
+        .checklist-table input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .checklist-table input[type="text"] {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        /* 종합 의견 */
+        .remarks-section {
+            margin-top: 20px;
+        }
+
+        .remarks-section h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .remarks-section textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            resize: vertical;
+            font-size: 14px;
+        }
+
+        /* 서명란 및 푸터 */
+        .footer-sign {
+            margin-top: 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 40px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* 인쇄(PDF 저장) 스타일 설정 */
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .controls {
+                display: none !important;
+            }
+
+            input[type="text"], input[type="date"], textarea {
+                border: none !important;
+                background: transparent !important;
+            }
+
+            .checklist-table th {
+                background-color: #e2e8f0 !important;
+                color: #000000 !important;
+            }
+
+            /* 인쇄 시 체크박스 스타일 유지 */
+            input[type="checkbox"] {
+                -webkit-appearance: checkbox;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 헤더 -->
+    <div class="header">
+        <h1>공기흡입형 감지기 및 소방설비 일일 점검표</h1>
+    </div>
+
+    <!-- 상단 컨트롤 버튼 (PDF 저장 / 인쇄) -->
+    <div class="controls">
+        <span>💡 항목을 체크한 후 <b>[PDF로 저장 / 인쇄]</b> 버튼을 누르시면 PDF 문서로 변환됩니다.</span>
+        <div class="btn-group">
+            <button class="btn-secondary" onclick="checkAll(true)">전체 양호 체크</button>
+            <button class="btn-secondary" onclick="checkAll(false)">체크 해제</button>
+            <button class="btn-primary" onclick="printDocument()">PDF로 저장 / 인쇄</button>
+        </div>
+    </div>
+
+    <!-- 기본 정보 -->
+    <table class="info-table">
+        <tr>
+            <th>점검 일자</th>
+            <td><input type="date" id="checkDate"></td>
+            <th>점검자</th>
+            <td><input type="text" placeholder="점검자 성명"></td>
+        </tr>
+        <tr>
+            <th>점검 대상</th>
+            <td><input type="text" value="공기흡입형 감지기 (ASD)"></td>
+            <th>설치 위치</th>
+            <td><input type="text" placeholder="예: 메인 방제실 / 방수구역 A"></td>
+        </tr>
+    </table>
+
+    <!-- 점검 체크리스트 -->
+    <table class="checklist-table">
+        <thead>
+            <tr>
+                <th style="width: 8%;">번호</th>
+                <th style="width: 25%;">점검 구문 및 항목</th>
+                <th style="width: 37%;">세부 점검 내용</th>
+                <th style="width: 10%;">양호</th>
+                <th style="width: 10%;">불량</th>
+                <th style="width: 10%;">비고</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td class="left"><b>전원 및 표시등 상태</b></td>
+                <td class="left">수신기 및 감지기 메인 전원(POWER) LED 정상 점등 여부</td>
+                <td><input type="checkbox" class="chk-good" name="chk1" onclick="toggleCheck(this, 'bad')"></td>
+                <td><input type="checkbox" class="chk-bad" name="chk1" onclick="toggleCheck(this, 'good')"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td class="left"><b>기류(Airflow) 상태</b></td>
+                <td class="left">흡입 풍량 레벨 모니터링 수치 정상 범위 유지 여부</td>
+                <td><input type="checkbox" class="chk-good" name="chk2" onclick="toggleCheck(this, 'bad')"></td>
+                <td><input type="checkbox" class="chk-bad" name="chk2" onclick="toggleCheck(this, 'good')"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td class="left"><b>필터 오염 상태</b></td>
+                <td class="left">공기 흡입 필터 먼지 누적 및 교체 알림 표시 여부</td>
+                <td><input type="checkbox" class="chk-good" name="chk3" onclick="toggleCheck(this, 'bad')"></td>
+                <td><input type="checkbox" class="chk-bad" name="chk3" onclick="toggleCheck(this, 'good')"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td class="left"><b>샘플링 파이프 상태</b></td>
+                <td class="left">흡입 파이프 및 샘플링 홀 파손, 탈락, 이물질 막힘 여부</td>
+                <td><input type="checkbox" class="chk-good" name="chk4" onclick="toggleCheck(this, 'bad')"></td>
+                <td><input type="checkbox" class="chk-bad" name="chk4" onclick="toggleCheck(this, 'good')"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td class="left"><b>화재/결함 경보 연동</b></td>
+                <td class="left">Alarm / Fault 경보 발생 여부 및 방재센터 수신기 연동 상태</td>
+                <td><input type="checkbox" class="chk-good" name="chk5" onclick="toggleCheck(this, 'bad')"></td>
+                <td><input type="checkbox" class="chk-bad" name="chk5" onclick="toggleCheck(this, 'good')"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td class="left"><b>예비 전원(배터리)</b></td>
+                <td class="left">비상 예비 배터리 충전 상태 및 이상 알림 여부</td>
+                <td><input type="checkbox" class="chk-good" name="chk6" onclick="toggleCheck(this, 'bad')"></td>
+                <td><input type="checkbox" class="chk-bad" name="chk6" onclick="toggleCheck(this, 'good')"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td class="left"><b>주변 환경 상태</b></td>
+                <td class="left">감지기 주변 장애물 방해 및 기기 조작부 접근성 확보 여부</td>
+                <td><input type="checkbox" class="chk-good" name="chk7" onclick="toggleCheck(this, 'bad')"></td>
+                <td><input type="checkbox" class="chk-bad" name="chk7" onclick="toggleCheck(this, 'good')"></td>
+                <td><input type="text"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 종합 의견 -->
+    <div class="remarks-section">
+        <h3>특이사항 및 조치 계획</h3>
+        <textarea placeholder="이상 항목 발생 시 원인 및 조치 내역을 입력하세요."></textarea>
+    </div>
+
+    <!-- 서명란 -->
+    <div class="footer-sign">
+        <div>점검자 : ____________________ (인/서명)</div>
+        <div>확인자 : ____________________ (인/서명)</div>
+    </div>
+</div>
+
+<script>
+    // 오늘 날짜 자동 설정
+    document.getElementById('checkDate').value = new Date().toISOString().substring(0, 10);
+
+    // 양호/불량 단일 선택 토글 기능
+    function toggleCheck(current, targetType) {
+        if (current.checked) {
+            const row = current.closest('tr');
+            const target = row.querySelector('.chk-' + targetType);
+            if (target) target.checked = false;
+        }
+    }
+
+    // 전체 양호 선택 / 해제 기능
+    function checkAll(status) {
+        const goodCheckboxes = document.querySelectorAll('.chk-good');
+        const badCheckboxes = document.querySelectorAll('.chk-bad');
+        
+        goodCheckboxes.forEach(chk => chk.checked = status);
+        if (status) {
+            badCheckboxes.forEach(chk => chk.checked = false);
+        }
+    }
+
+    // 인쇄 및 PDF 저장 함수
+    function printDocument() {
+        window.print();
+    }
+</script>
+
+</body>
+</html>
